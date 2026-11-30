@@ -13,7 +13,7 @@ const app=express()
 app.use(cors())
 app.use(express.json())
 
-app.use("/api/user",userRoutes)
+app.use("/api/users",userRoutes)
 
 app.get("/api/get",(req,res)=>
 {
@@ -24,13 +24,7 @@ app.get("/api/get",(req,res)=>
 })
 
 
-
-
-
-
-
-
-app.listen(500,()=>
+app.listen(5000,()=>
 {
     console.log("SERVER IS RUNNING")
 })
