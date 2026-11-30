@@ -8,12 +8,37 @@ const registerUser=async(req,res)=>{
             password,
             age
         })
+        
+        const exitingUser= await User.findOne({email})
+        if(exitingUser)
+        {
+            return res.status(409).json({
+                sucess:false,
+                exits:true,
+                message:"User already exiting"
+            })
+        }
+
+       
+
+
         await user.save()
         res.status(200).json({
             success:true,
             message:"data stored",
             data:user
         })
+        
+    
+        if(!name || !email || !password || !age)
+        {
+            return res.status(400).json({
+                sucess:false,
+                message:"kindly fill all the fields!"
+            })
+        }
+
+
     }catch(error)
     {
         res.status(500).json({
