@@ -35,6 +35,7 @@ import { useNavigate } from "react-router-dom";
 import { registerschema } from "../components/formSchema/registerschema";
 import { useForm } from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
+import API from "../components/formSchema/api";
 
 
 function Register()
@@ -43,14 +44,23 @@ function Register()
     const {register,handleSubmit,formState:
         {errors}}=useForm({resolver:zodResolver(registerschema)})
 
-    function onSubmit1(data)
-    {
-       console.log(data)
-       alert("Registered!!!")
-       navigate("/",
-        {state:data}
-       )
+    const onSubmit1 = async (data)=>{
+      try{
+          const response=await API.post("/api/users/register",data)
+       if(response.data.success===true)
+       {
+        alert("REGISTERED and stored in db");
+        navigate("/")
+       }
+      }catch(error)
+      {
+        console.log(error);
+      }
+       
     }
+
+
+
     return(
         
 <div className="h-screen w-screen bg-gray-100">
