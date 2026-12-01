@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/formSchema/api";
 
 function Login() {
   
   //const[password,setPassword]=useState("");
   //const[email,setEmail]=useState("");
   const[logindata,setLogindata]=useState({
-   name:"",
+   email:"",
    password:""
 })  
   const navigate=useNavigate();
@@ -20,22 +21,25 @@ function Login() {
    })
 
 }
-  const print=(e)=>
-  {
-     e.preventDefault()
-     const register=location.state;
-     console.log("login",logindata);
-     console.log("register",register);
-     if(logindata.name===register.name && logindata.password===register.password)
-     {
-      navigate("/dashboard",{state:logindata});
-     }else{
-      alert("Try again!");
-     }
+  const print=async (event)=>
+{  
+    console.log("inside")
+    event.preventDefault();
+    try{
+       console.log("inside")
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
+      
+    }
 
      
      
-  }
+  };
   return ( 
        
       <form onSubmit={print}>
@@ -46,8 +50,8 @@ function Login() {
          <input type="Email" placeholder="mail" value={email} onChange={(e)=>{setEmail(e.target.value)}}/>*/}
         {/* <button type="submit" onClick={()=>{console.log(email,password)}}>Submit</button>
         */}
-        <h4>Username:</h4>
-        <input type="text" placeholder="enter the username" name="username" onChange={formdisplay}/>
+        <h4>Email:</h4>
+        <input type="email" placeholder="enter the email" name="email" onChange={formdisplay}/>
         <br/>
         <h4>Password:</h4>
         <input type="password" placeholder="enter the password" name="password" onChange={formdisplay}/>
