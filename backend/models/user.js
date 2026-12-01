@@ -6,7 +6,7 @@ const userSchema=new mongoose.Schema(
             type:String,
             required:true,
             trim:true,
-            minlenght:[3,"enter valid uername"]
+            minlength:[3,"enter valid uername"]
         },
         email:
         {

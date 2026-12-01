@@ -76,8 +76,6 @@ const loginUser = async(req,res) => {
 
     const {email, password} = req.body;
     
-    
-    const valid = await bcrypt.compare(password,user.password)
 
 
     const user = await User.findOne({email})
@@ -87,6 +85,9 @@ const loginUser = async(req,res) => {
             message: "no user id found"
         })
     }
+
+    const valid = await bcrypt.compare(password,user.password)
+
     if(!valid){
         return res.status(400).json({
             success: false,
@@ -112,4 +113,21 @@ const loginUser = async(req,res) => {
         })
     }
 }
-module.exports={registerUser,loginUser}
+
+const getUsers= async (req,res)=>{
+    try{
+         const users=await User.find().select("-password")
+         res.status(200).json({
+            success:true,
+            message:"fetched",
+            data:users
+         })
+    }catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:error.data
+        })
+    }
+}
+module.exports={registerUser,loginUser,getUsers}
