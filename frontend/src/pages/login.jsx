@@ -6,7 +6,7 @@ function Login() {
   //const[password,setPassword]=useState("");
   //const[email,setEmail]=useState("");
   const[logindata,setLogindata]=useState({
-   username:"",
+   name:"",
    password:""
 })  
   const navigate=useNavigate();
@@ -26,7 +26,7 @@ function Login() {
      const register=location.state;
      console.log("login",logindata);
      console.log("register",register);
-     if(logindata.username===register.name && logindata.password===register.password)
+     if(logindata.name===register.name && logindata.password===register.password)
      {
       navigate("/dashboard",{state:logindata});
      }else{

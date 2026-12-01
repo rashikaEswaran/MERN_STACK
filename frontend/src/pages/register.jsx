@@ -46,7 +46,8 @@ function Register()
 
     const onSubmit1 = async (data)=>{
       try{
-          const response=await API.post("/api/users/register",data)
+        console.log(data);
+        const response=await API.post("/api/users/register",data)
        if(response.data.success===true)
        {
         alert("REGISTERED and stored in db");
@@ -54,7 +55,9 @@ function Register()
        }
       }catch(error)
       {
-        console.log(error.response);
+        console.log("inside register.jsx")
+        console.log(error.response?.data)
+        console.log(error.message);
       }
        
     }
