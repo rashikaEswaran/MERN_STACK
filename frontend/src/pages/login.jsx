@@ -14,7 +14,7 @@ function Login() {
   const location=useLocation();
   function formdisplay(e)
   {
-   e.preventDefault();
+
    setLogindata({
       ...logindata,
       [e.target.name]:e.target.value
@@ -23,18 +23,15 @@ function Login() {
 }
   const print=async (event)=>
 {  
-    console.log("inside")
     event.preventDefault();
     try{
-       console.log("inside")
       const response = await API.post("/api/users/login", logindata)
       if(response.data.success === true){
         alert("login success");
         navigate("/dashboard", {state: response.data.user})
       }
     } catch(error){
-      console.log(error.response.data);
-      
+         console.log(error.data)
     }
 
      
