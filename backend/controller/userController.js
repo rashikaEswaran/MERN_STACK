@@ -29,7 +29,7 @@ const registerUser=async(req,res)=>{
             data:user
         })
         
-    
+{/*
         if(!name || !email || !password || !age)
         {
             return res.status(400).json({
@@ -37,15 +37,32 @@ const registerUser=async(req,res)=>{
                 message:"kindly fill all the fields!"
             })
         }
-
+*/}
 
     }catch(error)
     {
-        res.status(500).json({
-            success:false,
-            message:"Registereg",
-            data:error
-        })
+        if(error.message==="validationError")
+        {
+            return res.status(400).json({
+               success:false,
+               message:error.message
+            })
+        }
+
+        if(error.code===11000)
+        {
+            return res.status(409).json({
+                success:true,
+                message:"Duplicate entry!"
+            })
+        }
+        
+        console.log("BACKEND ERROR:", error);
+
+    res.status(500).json({
+        success: false,
+        message: error.message
+    });
     }
 }
 module.exports={registerUser}
