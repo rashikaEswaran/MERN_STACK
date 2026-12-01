@@ -1,11 +1,15 @@
 const User=require("../models/user")
+const bcrypt=require("bcrypt");
+
+
 const registerUser=async(req,res)=>{
     try{
         const {name,email,password,age}=req.body
+        const hasedpassword=await bcrypt.hash(password,10)    
         const  user=new User({
             name,
             email,
-            password,
+            password:hasedpassword,
             age
         })
         
@@ -65,4 +69,47 @@ const registerUser=async(req,res)=>{
     });
     }
 }
-module.exports={registerUser}
+
+
+const loginUser = async(req,res) => {
+    try{
+
+    const {email, password} = req.body;
+    
+    
+    const valid = await bcrypt.compare(password,user.password)
+
+
+    const user = await User.findOne({email})
+    if(!user){
+        return res.status(400).json({
+            success: false,
+            message: "no user id found"
+        })
+    }
+    if(!valid){
+        return res.status(400).json({
+            success: false,
+            message: "password is wrong"
+        })
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "login success",
+        user: {
+            id: user._id,
+            name: user.name,
+            password: user.password,
+            email: user.email,
+            age: user.age
+        }
+    })
+    } catch(error){
+        res.status(500).json({
+            success:false,
+            message: error
+        })
+    }
+}
+module.exports={registerUser,loginUser}
