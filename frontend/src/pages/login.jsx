@@ -14,7 +14,6 @@ function Login() {
   const location=useLocation();
   function formdisplay(e)
   {
-
    setLogindata({
       ...logindata,
       [e.target.name]:e.target.value
@@ -27,11 +26,14 @@ function Login() {
     try{
       const response = await API.post("/api/users/login", logindata)
       if(response.data.success === true){
+
+        localStorage.setItem("token",response.data.token)
+
         alert("login success");
         navigate("/dashboard", {state: response.data.user})
       }
     } catch(error){
-         console.log(error.data)
+         console.log(error.response.data)
     }
 
      
