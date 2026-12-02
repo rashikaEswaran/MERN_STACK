@@ -9,10 +9,10 @@ function Admindash() {
         {
             try
             {
-                const response=await API.get("/api/users/getuser");
+                const response=await API.get("/api/users/");
                 if(response.data.success===true)
                 {
-                    setUserData(response.data.data)
+                    setUserdata(response.data.data)
                 }else{
                     console.log(response.data.message)
                 }
@@ -20,9 +20,10 @@ function Admindash() {
             {
                 console.log(error.message)
             }
-          getdata();
+          
         }
-     },)
+        getdata();
+     },[])
 
 
 
@@ -36,7 +37,6 @@ function Admindash() {
             <th>user_id</th>
             <th>name</th>
             <th>email</th>
-            <th>age</th>
             </tr>
         </thead>
         <tbody>
@@ -46,7 +46,6 @@ function Admindash() {
                     <td>{user._id}</td>
                     <td>{user.name}</td>
                     <td>{user.email}</td>
-                    <td>{user.age}</td>
                 </tr>
 
             ))}
