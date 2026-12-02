@@ -56,7 +56,6 @@ function Register()
       }catch(error)
       {
         console.log("inside register.jsx")
-        console.log(error.response?.data)
         console.log(error.message);
       }
        

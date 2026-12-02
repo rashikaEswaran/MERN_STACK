@@ -36,15 +36,6 @@ const registerUser=async(req,res)=>{
             data:user
         })
         
-{/*
-        if(!name || !email || !password || !age)
-        {
-            return res.status(400).json({
-                sucess:false,
-                message:"kindly fill all the fields!"
-            })
-        }
-*/}
 
     }catch(error)
     {
@@ -100,7 +91,7 @@ const loginUser = async(req,res) => {
     const token=jwt.sign(
         {
             id:user._id,
-            role:"user"
+            role:"admin"
         },
         process.env.JWT_SECRET,{
             expiresIn:"1d"
@@ -140,7 +131,7 @@ const getUsers= async (req,res)=>{
     {
         res.status(500).json({
             success:false,
-            message:error.data.message
+            message:error.message
         })
     }
 }
