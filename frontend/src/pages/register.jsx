@@ -50,7 +50,7 @@ function Register()
         const response=await API.post("/api/users/register",data)
        if(response.data.success===true)
        {
-        alert("REGISTERED and stored in db");
+        alert("REGISTERED and stored!!!");
         navigate("/")
        }
       }catch(error)
