@@ -14,7 +14,6 @@ const  {errormiddleware}  = require("./middleware/errorhandlingmiddleware")
 const  {limit}=require("./middleware/ratelimitmiddleware")
 
 
-
 const alloworigins=["http://localhost:5173"]
 const corsOption={
     origin: function(origin,callback){
