@@ -57,10 +57,7 @@ const registerUser=async(req,res)=>{
         
         console.log("BACKEND ERROR:", error);
 
-    res.status(500).json({
-        success: false,
-        message: error.message
-    });
+       next(error);
     }
 }
 
@@ -112,10 +109,7 @@ const loginUser = async(req,res) => {
         }
     })
     } catch(error){
-        res.status(500).json({
-            success:false,
-            message: error
-        })
+       next(error);
     }
 }
 
