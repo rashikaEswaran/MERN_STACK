@@ -13,6 +13,7 @@ router.get("/getusers",
     authorizedrole("admin"),
     getUsers
 )
+
 router.get("/getuserbyid",
     authmiddleware,
     getUserbyid

@@ -9,7 +9,7 @@ function Admindash() {
         {
             try
             {
-                const response=await API.get("/api/users/");
+                const response=await API.get("/api/users/getusers");
                 if(response.data.success===true)
                 {
                     setUserdata(response.data.data)
@@ -18,8 +18,11 @@ function Admindash() {
                 }
             }catch(error)
             {
-                console.log(error.message)
-            }
+                
+    console.log("STATUS:", error.response?.status);
+    console.log("BACKEND MESSAGE:", error.response?.data);
+}
+            
           
         }
         getdata();
