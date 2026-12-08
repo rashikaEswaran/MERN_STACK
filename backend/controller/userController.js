@@ -1,3 +1,10 @@
+const User = require("../models/user")
+ const { PutObjectCommand } = require("@aws-sdk/client-s3");
+const crypto = require("crypto");
+const s3 = require("../config/s3");
+const { GetObjectCommand } = require("@aws-sdk/client-s3");
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+
 
 const getUsers= async (req,res)=>{
     try{
@@ -19,7 +26,7 @@ const getUsers= async (req,res)=>{
 const getUserbyid= async (req,res)=>
 {
     try{
-        const userdata=await User.findbyId(req.user.id)
+        const userdata=await User.findById(req.user.id)
         res.status(200).json({
             success:true,
             message:"User"
@@ -72,7 +79,7 @@ const updateuserprofile=async (req,res)=>{
                 message:"no user id found"
             })
         }
-        req.status(200).json({
+        res.status(200).json({
              success:true,
              message:"data updates"
         })
@@ -85,7 +92,7 @@ const updateuserprofile=async (req,res)=>{
     }
 }
 
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res,next) => {
   try {
     // Check whether an image was uploaded
     if (!req.file) {
@@ -136,5 +143,52 @@ const uploadProfilePhoto = async (req, res) => {
   }
 };
 
+const getProfilePhoto = async (req, res) => {
+  try {
+    // Find the authenticated user's document
+    const user = await User.findById(req.user.id);
 
-module.exports={getUsers,getUserbyid,updateuserprofile,uploadProfilePhoto}
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found"
+      });
+    }
+
+    // Check whether the user has uploaded a photo
+    if (!user.profilePhotoKey) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile photo not found"
+      });
+    }
+
+    // Create a command to retrieve the S3 object
+    const command = new GetObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: user.profilePhotoKey
+    });
+
+    // Generate a temporary URL valid for one hour
+    const imageUrl = await getSignedUrl(s3, command, {
+      expiresIn: 3600
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile photo retrieved successfully",
+      imageUrl
+    });
+
+  } catch (error) {
+    console.error("Profile photo retrieval error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve profile photo"
+    });
+  }
+};
+
+
+module.exports={getUsers,getUserbyid,updateuserprofile,uploadProfilePhoto ,getProfilePhoto}
