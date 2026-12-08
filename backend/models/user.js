@@ -30,6 +30,10 @@ const userSchema=new mongoose.Schema(
         {
             type:String,
             default:"user"
+        },
+        profilePhotoKey:{
+            type:String,
+            default:null
         }
 
     }

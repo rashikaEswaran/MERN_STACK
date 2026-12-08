@@ -26,5 +26,19 @@ router.patch("/getuserbyid",
 )
 
 
+router.post(
+  "/upload-profile-photo",
+  authmiddleware,
+  upload.single("profilePhoto"),
+  uploadProfilePhoto
+);
+
+
+router.get(
+  "/get-profile-photo",
+  authmiddleware,
+  getProfilePhoto
+);
+
 
 module.exports=router;
