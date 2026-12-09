@@ -35,7 +35,7 @@ import { useNavigate } from "react-router-dom";
 import { registerschema } from "../components/formSchema/registerschema";
 import { useForm } from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import API from "../components/formSchema/api";
+import API from "../components/api";
 
 
 function Register()
@@ -51,7 +51,7 @@ function Register()
        if(response.data.success===true)
        {
         alert("REGISTERED and stored!!!");
-        navigate("/")
+        navigate("/login")
        }
       }catch(error)
       {

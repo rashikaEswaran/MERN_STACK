@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import API from "../../components/formSchema/api";
+import API from "../../components/api";
 
 function Admindash() {
 

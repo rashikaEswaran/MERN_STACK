@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import API from "../components/formSchema/api";
+import API from "../components/api";
 
 function Dash()
 {
@@ -8,16 +8,13 @@ function Dash()
     const[userdata,setUserdata]=useState("");
     const [count,setCount]=useState(0);
 
-    function display()
-    {
-        setCount(count+1)
-    }
+   
     useEffect(()=>{
-        setUserdata(location.state)
-       
-    }, [])
+             console.log("its okie")  
+    },[count])
 
     const checkendpoint=async ()=>{
+        setCount(count+1)
        const response=await API.get("/api/get");
        console.log(response.data)
     }

@@ -14,7 +14,7 @@ const  {errormiddleware}  = require("./middleware/errorhandlingmiddleware")
 const  {limit}=require("./middleware/ratelimitmiddleware")
 
 
-const alloworigins=["http://localhost:5173"]
+const alloworigins=["http://localhost:5173","https://mern-stack-sigma-ashen.vercel.app"]
 const corsOption={
     origin: function(origin,callback){
         if(!origin){
@@ -29,10 +29,6 @@ const corsOption={
     methods:["GET","POST","PUT","DELETE","PATCH"],
     allowedHeaders:["Content-Type","AUTHORIZATION"]
 }
-
-
-
-
 
 
 app.use(cors(corsOption))
