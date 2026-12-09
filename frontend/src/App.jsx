@@ -19,14 +19,14 @@ function App() {
 
       <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login/>}/>
+        <Route path="/login" element={<Login/>}/>
         <Route path="/projects" element={<Projects/>}/>
         <Route path="/tasks" element={<Tasks/>}/>
         <Route path="/calender" element={<Calender/>}/>
         <Route path="/client" element={<Client/>}/>
         <Route path="/dashboard" element={<Dash/>}/>
         <Route path="/team" element={<Team/>}/>
-        <Route path="register" element={<Register/>}/>
+        <Route path="/" element={<Register/>}/>
         <Route path="/admin" element={<Adminlayout/>}>
             <Route path="admindashboard" element={<Admindash/>}/>
             <Route path="adminsettings" element={<Settings/>}/>
