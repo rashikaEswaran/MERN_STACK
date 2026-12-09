@@ -1,7 +1,10 @@
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+
 const express=require("express")
 const cors=require("cors")
 const app=express()
-
 
 const connectDB=require("./config/db")
 const dotenv=require("dotenv")
