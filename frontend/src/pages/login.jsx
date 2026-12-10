@@ -26,6 +26,8 @@ function Login() {
     event.preventDefault();
     try{
       const response = await API.post("/api/auth/login", logindata)
+      console.log("LOGIN RESPONSE:", response.data);
+console.log("JWT TOKEN:", response.data.token);
       if(response.data.success === true){
 
         localStorage.setItem("token",response.data.token)

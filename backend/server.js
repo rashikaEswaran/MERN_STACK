@@ -13,11 +13,13 @@ connectDB()
 
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
+const taskRoutes=require("./routes/taskRoutes")
 const  {errormiddleware}  = require("./middleware/errorhandlingmiddleware")
 const  {limit}=require("./middleware/ratelimitmiddleware")
+const projectRoutes = require("./routes/projectRoutes");
 
 
-const alloworigins=["http://localhost:5173","https://mern-stack-sigma-ashen.vercel.app"]
+const alloworigins=["http://localhost:5173","https://scheme-wl.vercel.app"]
 const corsOption={
     origin: function(origin,callback){
         if(!origin){
@@ -40,8 +42,11 @@ app.use(express.json())
 
 
 app.use(limit)
-app.use("/api/users",limit,userRoutes)
-app.use("/api/auth",limit,authRoutes)
+app.use("/api/users",userRoutes)
+app.use("/api/auth",authRoutes)
+app.use("/api/tasks",taskRoutes);
+app.use("/api/projects", projectRoutes);
+
 app.use(errormiddleware)
 
 
