@@ -2,7 +2,6 @@ import { useState } from "react";
 import {BrowserRouter,Routes,Route} from "react-router-dom";
 import Login from "./pages/login";
 import Projects from "./pages/projects";
-import Tasks from './pages/login';
 import Calender from "./pages/calender";
 import Client from "./pages/clients";
 import Dash from "./pages/dashboard";
@@ -12,6 +11,7 @@ import Adminlayout from "./pages/admin/adminlayout";
 import Admindash from "./pages/admin/admindash";
 import Settings from "./pages/admin/settings";
 import Userdetails from "./pages/admin/userdetails";
+import Tasks from "./pages/tasks";
 
 function App() {
   
@@ -31,7 +31,9 @@ function App() {
             <Route path="admindashboard" element={<Admindash/>}/>
             <Route path="adminsettings" element={<Settings/>}/>
             <Route path="userdetails" element={<Userdetails/>}/>
-        </Route>        
+        </Route> 
+        <Route path="/task" element={<Tasks/>}/> 
+      
       </Routes>
       </BrowserRouter>
          

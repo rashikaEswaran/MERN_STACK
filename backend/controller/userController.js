@@ -39,7 +39,7 @@ const getUserbyid= async (req,res)=>
     }
 }
 
-const updateuserprofile=async (req,res)=>{
+const updateuserprofile=async (req,res,next)=>{
     try{
         const {id,name,email,age}=req.body;
 
@@ -63,11 +63,11 @@ const updateuserprofile=async (req,res)=>{
 
             })
         }
-        const updateuser=await User.findbyIdAndUpdate(
+        const updateuser=await User.findByIdAndUpdate(
             id,
             update,
             {
-                new:true,
+                returnDocument: "after",
                 runValidators:true
             }
         ).select("-password")
@@ -94,7 +94,6 @@ const updateuserprofile=async (req,res)=>{
 
 const uploadProfilePhoto = async (req, res,next) => {
   try {
-    // Check whether an image was uploaded
     if (!req.file) {
       return res.status(400).json({
         success: false,
@@ -102,11 +101,9 @@ const uploadProfilePhoto = async (req, res,next) => {
       });
     }
 
-    // Generate a unique filename
     const fileExtension = req.file.mimetype.split("/")[1];
     const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
 
-    // Upload image to S3
     const command = new PutObjectCommand({
       Bucket: process.env.AWS_S3_BUCKET_NAME,
       Key: fileName,
@@ -121,7 +118,7 @@ const uploadProfilePhoto = async (req, res,next) => {
             profilePhotoKey: fileName
         },
         {
-            new: true
+            returnDocument: "after"
         }
     );
     if (!updatedUser) {
