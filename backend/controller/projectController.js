@@ -1,16 +1,32 @@
 
 const Project = require("../models/project");
+const Team = require("../models/team");
 
-
+// CREATE PROJECT
 const createProject = async (req, res, next) => {
     try {
-        const { projectId, projectName, description, deadline } = req.body;
+        const { projectName, description, deadline, team } = req.body;
+
+        // Validate selected team
+        if (team) {
+            const existingTeam = await Team.findOne({
+                _id: team,
+                userId: req.user.id
+            });
+
+            if (!existingTeam) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Team not found"
+                });
+            }
+        }
 
         const newProject = new Project({
-            projectId,
             projectName,
             description,
             deadline,
+            team: team || null,
             userId: req.user.id
         });
 
@@ -27,11 +43,13 @@ const createProject = async (req, res, next) => {
     }
 };
 
+
+// GET PROJECTS
 const getProjects = async (req, res, next) => {
     try {
         const projects = await Project.find({
             userId: req.user.id
-        });
+        }).populate("team", "teamName teamId");
 
         res.status(200).json({
             success: true,
@@ -44,25 +62,53 @@ const getProjects = async (req, res, next) => {
     }
 };
 
+
+// UPDATE PROJECT
 const updateProject = async (req, res, next) => {
     try {
-        const { projectName, description, deadline } = req.body;
+        const { projectName, description, deadline, team } = req.body;
+
+        const updateData = {};
+
+        if (projectName !== undefined)
+            updateData.projectName = projectName;
+
+        if (description !== undefined)
+            updateData.description = description;
+
+        if (deadline !== undefined)
+            updateData.deadline = deadline;
+
+        if (team !== undefined) {
+
+            if (team !== null) {
+                const existingTeam = await Team.findOne({
+                    _id: team,
+                    userId: req.user.id
+                });
+
+                if (!existingTeam) {
+                    return res.status(404).json({
+                        success: false,
+                        message: "Team not found"
+                    });
+                }
+            }
+
+            updateData.team = team;
+        }
 
         const project = await Project.findOneAndUpdate(
             {
                 projectId: req.params.projectId,
                 userId: req.user.id
             },
+            updateData,
             {
-                projectName,
-                description,
-                deadline
-            },
-            {
-                returnDocument: "after",
+                new: true,
                 runValidators: true
             }
-        );
+        ).populate("team", "teamName teamId");
 
         if (!project) {
             return res.status(404).json({
@@ -82,6 +128,8 @@ const updateProject = async (req, res, next) => {
     }
 };
 
+
+// DELETE PROJECT
 const deleteProject = async (req, res, next) => {
     try {
         const project = await Project.findOneAndDelete({
@@ -105,6 +153,7 @@ const deleteProject = async (req, res, next) => {
         next(error);
     }
 };
+
 
 module.exports = {
     createProject,

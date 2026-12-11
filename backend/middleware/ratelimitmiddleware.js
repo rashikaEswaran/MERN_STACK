@@ -1,8 +1,8 @@
 const ratelimit=require("express-rate-limit")
 
 const limit=ratelimit({
-    windowMs:3*60*1000,
-    limit:5,
+    windowMs:1*60*1000,
+    limit:100,
     message:{
         success:false,
         message:"please try again after some mins"
