@@ -5,6 +5,7 @@ import API from "../components/api";
 
 function Projects() {
     const [projects, setProjects] = useState([]);
+    const [teams, setTeams] = useState([]);
     const [loading, setLoading] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState(null);
@@ -12,10 +13,11 @@ function Projects() {
     const [formData, setFormData] = useState({
         projectName: "",
         description: "",
-        deadline: ""
+        deadline: "",
+        teamId: ""
     });
 
-    // JWT Token Headers (Same as Tasks)
+    // JWT Token Headers
     const getHeaders = () => ({
         headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
@@ -26,7 +28,7 @@ function Projects() {
     const fetchProjects = async () => {
         try {
             setLoading(true);
-           console.log("PROJECT TOKEN:", localStorage.getItem("token"));
+
             const response = await API.get(
                 "/api/projects/get",
                 getHeaders()
@@ -43,8 +45,26 @@ function Projects() {
         }
     };
 
+    // Fetch Teams
+    const fetchTeams = async () => {
+        try {
+            const response = await API.get(
+                "/api/teams/get",
+                getHeaders()
+            );
+
+            setTeams(response.data.teams || []);
+
+        } catch (error) {
+            toast.error("Unable to fetch teams");
+            console.log(error.response?.data || error.message);
+        }
+    };
+
+    // Fetch both Projects and Teams
     useEffect(() => {
         fetchProjects();
+        fetchTeams();
     }, []);
 
     // Handle Input Changes
@@ -60,7 +80,8 @@ function Projects() {
         setFormData({
             projectName: "",
             description: "",
-            deadline: ""
+            deadline: "",
+            teamId: ""
         });
 
         setEditingId(null);
@@ -120,7 +141,8 @@ function Projects() {
             description: project.description,
             deadline: project.deadline
                 ? new Date(project.deadline).toISOString().split("T")[0]
-                : ""
+                : "",
+            teamId: project.team?.teamId || ""
         });
 
         setEditingId(project.projectId);
@@ -239,8 +261,42 @@ function Projects() {
                                 onChange={handleChange}
                                 placeholder="Describe your project..."
                                 rows="4"
+                                required
                                 className="w-full resize-none rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
                             />
+                        </div>
+
+                        {/* Assign Team - NEW */}
+                        <div>
+                            <label className="mb-2 block font-medium text-slate-700">
+                                Assign Team
+                            </label>
+
+                            <select
+                                name="teamId"
+                                value={formData.teamId}
+                                onChange={handleChange}
+                                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                            >
+                                <option value="">
+                                    No Team Assigned
+                                </option>
+
+                                {teams.map((team) => (
+                                    <option
+                                        key={team.teamId}
+                                        value={team.teamId}
+                                    >
+                                        {team.teamName}
+                                    </option>
+                                ))}
+                            </select>
+
+                            {teams.length === 0 && (
+                                <p className="mt-2 text-sm text-amber-600">
+                                    No teams available. Create a team first.
+                                </p>
+                            )}
                         </div>
 
                         {/* Deadline */}
@@ -374,6 +430,15 @@ function Projects() {
 
                                     <p className="mt-1 text-sm font-medium text-slate-700">
                                         {project.projectId}
+                                    </p>
+
+                                    {/* Assigned Team - NEW */}
+                                    <p className="mt-3 text-xs text-slate-400">
+                                        ASSIGNED TEAM
+                                    </p>
+
+                                    <p className="mt-1 text-sm font-semibold text-emerald-700">
+                                        {project.team?.teamName || "No Team Assigned"}
                                     </p>
 
                                     <p className="mt-3 text-xs text-slate-400">

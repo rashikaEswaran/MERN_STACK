@@ -19,12 +19,12 @@ function Dashboard() {
                 </h1>
 
                 <p className="mt-2 text-slate-500">
-                    Manage your tasks and projects in one place.
+                    Manage your tasks, projects and teams in one place.
                 </p>
             </div>
 
             {/* Navigation Cards */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
 
                 {/* Tasks Card */}
                 <div
@@ -48,7 +48,6 @@ function Dashboard() {
                         <span className="font-semibold text-violet-600">
                             View Tasks
                         </span>
-
                         <span className="text-xl text-violet-600 transition group-hover:translate-x-2">
                             →
                         </span>
@@ -77,8 +76,35 @@ function Dashboard() {
                         <span className="font-semibold text-blue-600">
                             View Projects
                         </span>
-
                         <span className="text-xl text-blue-600 transition group-hover:translate-x-2">
+                            →
+                        </span>
+                    </div>
+                </div>
+
+                {/* Teams Card - NEW */}
+                <div
+                    onClick={() => navigate("/team")}
+                    className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl"
+                >
+                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-3xl">
+                        👥
+                    </div>
+
+                    <h2 className="text-2xl font-bold text-slate-800">
+                        My Teams
+                    </h2>
+
+                    <p className="mt-3 leading-6 text-slate-500">
+                        Create teams, manage members and organize
+                        team responsibilities across projects.
+                    </p>
+
+                    <div className="mt-6 flex items-center justify-between">
+                        <span className="font-semibold text-emerald-600">
+                            View Teams
+                        </span>
+                        <span className="text-xl text-emerald-600 transition group-hover:translate-x-2">
                             →
                         </span>
                     </div>
@@ -107,6 +133,13 @@ function Dashboard() {
                         className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
                     >
                         + New Project
+                    </button>
+
+                    <button
+                        onClick={() => navigate("/team")}
+                        className="rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-700"
+                    >
+                        + Manage Teams
                     </button>
 
                 </div>
